@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeCost — Personal Finance Tracker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<div class="brand"><span class="brand-icon">L</span><span>LifeCost</span></div>
+<p class="side-label">WORKSPACE</p>
+<nav>
+<a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+<a class="nav-link" href="#income" data-page="income"><span>↗</span> Income</a>
+<a class="nav-link" href="#expenses" data-page="expenses"><span>↘</span> Expenses</a>
+<a class="nav-link" href="#budget" data-page="budget"><span>◷</span> Budget Planner</a>
+<a class="nav-link" href="#savings" data-page="savings"><span>◎</span> Savings</a>
+<a class="nav-link" href="#predictor" data-page="predictor"><span>⌁</span> Future Predictor</a>
+</nav>
+<div class="sidebar-bottom"><div class="tip"><div class="tip-icon">✦</div><b>Small steps matter</b><p>Track today. Build a better tomorrow.</p></div><div class="profile"><div class="avatar">LC</div><div><b>My Finance</b><small>Personal workspace</small></div></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">PERSONAL FINANCE</span><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span class="month-label" id="month-label"></span><button class="primary" id="quick-add">＋ Add transaction</button></div></header>
+<section id="dashboard-page" class="page">
+<div class="welcome"><div><h2>Your money, made clearer.</h2><p>Here’s your financial overview for this month.</p></div><div class="welcome-art">↗</div></div>
+<div class="stats-grid">
+<div class="stat-card"><div class="stat-top"><span>Total Income</span><span class="stat-icon green">↗</span></div><h2 id="total-income">₹0</h2><small>Money received this month</small></div>
+<div class="stat-card"><div class="stat-top"><span>Total Expenses</span><span class="stat-icon red">↘</span></div><h2 id="total-expenses">₹0</h2><small>Money spent this month</small></div>
+<div class="stat-card"><div class="stat-top"><span>Total Savings</span><span class="stat-icon blue">◎</span></div><h2 id="total-savings">₹0</h2><small>Income minus expenses</small></div>
+<div class="stat-card"><div class="stat-top"><span>Remaining Balance</span><span class="stat-icon purple">₹</span></div><h2 id="balance">₹0</h2><small>Available after spending</small></div>
+</div>
+<div class="content-grid"><div class="panel"><div class="panel-heading"><div><h3>Recent transactions</h3><p>Your latest income and expenses</p></div><button class="text-button" data-page="expenses">View all →</button></div><div id="recent-list" class="transaction-list"></div></div>
+<div class="panel"><div class="panel-heading"><div><h3>Monthly budget</h3><p>Keep your spending on track</p></div><a class="text-button" href="#budget" data-page="budget">Manage →</a></div><div id="budget-summary"></div><div class="budget-foot"><span>Spent this month</span><b id="budget-spent">₹0</b></div></div></div>
+</section>
+<section id="income-page" class="page hidden"><div class="panel"><div class="panel-heading"><div><h3>Income management</h3><p>Add and track money coming in</p></div><button class="primary" data-add="income">＋ Add income</button></div><div id="income-list"></div></div></section>
+<section id="expenses-page" class="page hidden"><div class="panel"><div class="panel-heading"><div><h3>Expense tracker</h3><p>Organise spending by category</p></div><button class="primary" data-add="expense">＋ Add expense</button></div><div id="expense-list"></div></div></section>
+<section id="budget-page" class="page hidden"><div class="panel budget-panel"><div class="panel-heading"><div><h3>Monthly budget planner</h3><p>Set a limit and stay aware of your spending</p></div></div><form id="budget-form" class="budget-form"><label>Monthly spending limit <div class="money-input"><span>₹</span><input id="budget-input" type="number" min="0" step="1" placeholder="Enter your monthly budget" required></div></label><button class="primary">Save budget</button></form><div id="budget-detail"></div></div></section>
+<section id="savings-page" class="page hidden"><div class="panel"><div class="panel-heading"><div><h3>Savings overview</h3><p>See what remains after your monthly expenses</p></div></div><div class="savings-hero"><span>Net savings this month</span><h2 id="savings-big">₹0</h2><p id="savings-note">Keep building your savings, one step at a time.</p></div><div id="savings-breakdown"></div></div></section>
+<section id="predictor-page" class="page hidden"><div class="panel"><div class="panel-heading"><div><h3>Future balance predictor</h3><p>Estimate your future balance using your recorded income and expenses</p></div></div>
+<div class="predictor-controls"><label>Forecast period<select id="forecast-months"><option value="1">Next 1 month</option><option value="3" selected>Next 3 months</option><option value="6">Next 6 months</option><option value="12">Next 12 months</option></select></label><label>Starting balance (₹)<input id="forecast-start" type="number" min="0" step="0.01" placeholder="Use current balance"></label><button class="primary" id="run-forecast">Calculate forecast</button></div>
+<div class="predictor-hero"><div><span>Predicted balance at end</span><h2 id="forecast-final">₹0</h2><p id="forecast-caption">Estimate based on average monthly income and expenses.</p></div><div class="forecast-badge">↗ Forecast</div></div>
+<div class="forecast-stats"><div><small>Avg. monthly income</small><b id="forecast-income">₹0</b></div><div><small>Avg. monthly expenses</small><b id="forecast-expense">₹0</b></div><div><small>Estimated monthly savings</small><b id="forecast-saving">₹0</b></div></div><div id="forecast-table"></div><p class="forecast-disclaimer">This is an estimate, not a guarantee. It uses your saved transaction history and assumes future months are similar to the recorded average. Add more transactions for a better estimate.</p></div></section>
+<footer>LifeCost <span>·</span> Make every rupee count</footer>
+</main></div>
+<div class="modal-backdrop hidden" id="modal"><div class="modal"><button class="close" id="close-modal">×</button><h2 id="modal-title">Add transaction</h2><p>Enter the details below to keep your records updated.</p><form id="transaction-form"><input type="hidden" id="transaction-type"><label>Title<input id="tx-title" placeholder="e.g. Monthly salary" required maxlength="60"></label><div class="form-row"><label>Amount (₹)<input id="tx-amount" type="number" min="1" step="0.01" required placeholder="0.00"></label><label>Date<input id="tx-date" type="date" required></label></div><label>Category<select id="tx-category"></select></label><label>Note (optional)<input id="tx-note" maxlength="120" placeholder="Add a short note"></label><button class="primary full">Save transaction</button></form></div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script>
+</body></html>
